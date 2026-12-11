@@ -1,0 +1,2050 @@
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
+DATA COMPRESSION BENCHMARKING DATASET
+========================================
+Project: Huffman Coding vs. LZ77 Compression Study
+Course: Operating Systems & Data Structures
+
+Section 1: Theoretical Background of Entropy and Dictionary Coders
+Data compression plays a critical role in modern operating systems, file systems, and computer networks. 
+By reducing the amount of physical space needed to store files or transmit data across a network, compression algorithms conserve storage, reduce disk I/O latency, and maximize available network bandwidth.
+
+Compression algorithms can broadly be classified into two distinct paradigms: Lossless Compression and Lossy Compression. 
+Lossless compression guarantees that the exact original data can be reconstructed perfectly byte-for-byte upon decompression. 
+This is essential for text documents, computer programs, executable binaries, database files, and archives.
+
+Huffman Coding, developed by David Huffman in 1952, represents an optimal entropy coding mechanism. 
+Entropy coding calculates the statistical frequency of each individual character in a dataset and assigns variable-length binary codes. 
+More frequently occurring characters are assigned shorter bit sequences, whereas rare characters receive longer bit sequences. 
+Because no binary code is a prefix of any other code, Huffman codes are prefix-free and can be uniquely decoded without ambiguity.
+
+LZ77, developed by Abraham Lempel and Jacob Ziv in 1977, belongs to the family of dictionary-based compression techniques. 
+Instead of operating purely on single-character frequencies, LZ77 maintains a dynamic sliding window consisting of a Search Buffer (previously processed data) and a Look-Ahead Buffer (upcoming uncompressed data). 
+When LZ77 detects a repeating sequence of characters in the Look-Ahead Buffer that already appeared in the Search Buffer, it replaces the entire sequence with a compact pointer tuple containing:
+1. Distance offset back to the match inside the Search Buffer
+2. Length of the matching character sequence
+3. The next literal character following the match
+
+Section 2: Empirical Performance Analysis
+In practical computer systems, the performance of compression algorithms varies depending on the nature of the input dataset:
+- For natural language text files with skewed character distributions, Huffman coding reliably reduces file size by approximately 40% to 60%.
+- For structured data files containing long repeating phrases (such as logs, XML, JSON, or repeated code blocks), LZ77 yields massive size reductions up to 85% to 90%.
+- For random or already compressed data, neither algorithm can achieve significant compression without adding header overhead.
+
+Modern compression standards like Gzip, PKZIP, PNG, and DEFLATE (RFC 1951) combine both techniques in a two-stage process. 
+First, the LZ77 algorithm replaces repeating string patterns with distance-length references. 
+Second, Huffman coding compresses the resulting literal symbols, match lengths, and offsets into a highly efficient binary stream.
+
+References:
+[1] D. A. Huffman, "A Method for the Construction of Minimum-Redundancy Codes," Proc. IRE, 1952.
+[2] J. Ziv and A. Lempel, "A Universal Algorithm for Sequential Data Compression," IEEE Trans. Inf. Theory, 1977.
+[3] T. C. Bell et al., Text Compression, Prentice-Hall, 1990.
+[4] L. P. Deutsch, "DEFLATE Compressed Data Format Specification version 1.3," RFC 1951, 1996.
+[5] A. Drozdek, Elements of Data Compression, Brooks/Cole, 2002.
